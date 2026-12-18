@@ -1,0 +1,31 @@
+[노아 실행 방법]
+
+※ 캐릭터 이름 "노아"는 마음을 '놓아'라는 뜻
+※ API 키(.env)는 들어 있지 않음. 키 없이도 실행됨 (노아가 미리 준비된 문장으로만 대답함)
+※ 팀 아두이노에는 코드가 이미 올라가 있음. 새 아두이노라면 aquarium\aquarium.ino를 아두이노 IDE로 업로드 (Adafruit NeoPixel 라이브러리 필요)
+
+1. 파이썬 설치: python.org에서 Python 3.12 설치
+   설치 첫 화면에서 "Add python.exe to PATH" 꼭 체크
+
+2. 이 폴더(NoA)를 원하는 곳에 둠 (예: 바탕화면)
+
+3. cmd 열고 아래 입력 (폴더 위치에 맞게)
+   cd %USERPROFILE%\Desktop\NoA
+   python -m pip install pygame pyserial google-genai python-dotenv numpy
+
+4. 아두이노 USB를 노트북에 꽂고 실행
+   python demo.py
+
+5. cmd에 "아두이노 연결됨: COM○"가 뜨면 성공
+   돌 올리기 → 노아랑 대화 → 마무리되면 LED·펌프·음악 켜짐 → 돌 내리면 꺼짐
+
+※ 아두이노 IDE의 시리얼 모니터가 켜져 있으면 노아가 아두이노를 못 찾음. 꼭 닫고 실행
+※ F6 = 노아 목소리(물방울 소리) 켜기/끄기, Esc = 처음으로, F11 = 전체화면
+
+[진짜 대화까지 해 보고 싶으면: Gemini 키 만들기]
+1. aistudio.google.com 접속 → 구글 로그인
+2. "Get API key"(API 키 만들기) → 키 만들기 → 키 복사
+3. 메모장에 아래 한 줄 입력 (= 뒤에 키, 띄어쓰기 없이)
+   GEMINI_API_KEY=복사한키
+4. 다른 이름으로 저장 → 위치: NoA 폴더, 파일 이름: .env, 파일 형식: 모든 파일
+5. 결제 정보는 등록하지 않기. 키는 다른 사람에게 보내거나 GitHub에 올리지 않기
